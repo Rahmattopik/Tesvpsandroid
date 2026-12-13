@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Homedroid Node Test</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 24px; color: #eef4ff;
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      background: radial-gradient(circle at top left, #1d4770, transparent 42%),
+                  linear-gradient(135deg, #101827, #172238);
+    }
+    main {
+      width: min(100%, 620px); padding: 30px; border-radius: 24px;
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.13);
+      box-shadow: 0 20px 70px rgba(0,0,0,.25);
+    }
+    .tag { color: #80e0bd; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; }
+    h1 { margin: 12px 0; font-size: clamp(30px, 7vw, 46px); }
+    p { color: #bdc9da; line-height: 1.7; }
+    .clock { margin: 24px 0; font-size: 38px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .status {
+      display: flex; align-items: center; gap: 10px; padding: 14px 16px;
+      background: rgba(22,163,74,.13); border: 1px solid rgba(74,222,128,.3);
+      border-radius: 14px; color: #a7f3c2;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 12px #4ade80; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    a {
+      color: #dceaff; text-decoration: none; padding: 11px 14px;
+      border: 1px solid rgba(255,255,255,.2); border-radius: 10px;
+    }
+    a:hover { background: rgba(255,255,255,.1); }
+    footer { margin-top: 26px; color: #8291a8; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="tag">ANDROID SERVER · NODE.JS</div>
+    <h1>Website berhasil berjalan!</h1>
+    <p>Ini adalah website percobaan yang dijalankan menggunakan Node.js dan Express di Homedroid.</p>
+    <div class="status"><span class="dot"></span><strong id="status">Memeriksa server...</strong></div>
+    <div class="clock" id="clock">00:00:00</div>
+    <p>Jika halaman ini terbuka melalui browser, berarti aplikasi Node.js sudah merespons permintaan website.</p>
+    <div class="links">
+      <a href="/health" target="_blank">Cek Health API</a>
+      <a href="/api/info" target="_blank">Info Server API</a>
+    </div>
+    <footer>Homedroid Node Test · Express.js</footer>
+  </main>
+  <script>
+    function updateClock() {
+      document.getElementById("clock").textContent =
+        new Date().toLocaleTimeString("id-ID", { hour12: false });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    fetch("/health")
+      .then(response => {
+        if (!response.ok) throw new Error("Server error");
+        return response.json();
+      })
+      .then(data => {
+        document.getElementById("status").textContent = "Server online · " + data.status;
+      })
+      .catch(() => {
+        document.getElementById("status").textContent = "Tidak dapat menghubungi server";
+      });
+  </script>
+</body>
+</html>
